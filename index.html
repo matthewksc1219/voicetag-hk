@@ -6,6 +6,8 @@
 <title>語音標籤通 VoiceTag HK</title>
 <meta name="description" content="家人整大字 QR 語音標籤，本機掃描廣東話朗讀。唔使帳戶、唔上傳、冇廣告。">
 <meta name="theme-color" content="#0b6e5d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -120,7 +122,7 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
     <span class="hint" id="voiceStatus" role="status"></span>
   </div>
   <div class="notice" id="scanNotice" hidden></div>
-  <video id="cam" playsinline muted hidden style="width:100%;border-radius:16px"></video>
+  <video id="cam" playsinline muted hidden aria-label="QR camera preview" style="width:100%;border-radius:16px"></video>
 
   <section class="card" id="listCard">
     <h2 data-i18n="myTags">我的標籤</h2>
@@ -242,7 +244,7 @@ try{tags=JSON.parse(localStorage.getItem("vt-tags")||"null")}catch(e){tags=null}
 if(!Array.isArray(tags)){
   tags=[
    {id:"s1",sample:true,title:"血壓藥（示例）",speak:"血壓藥。朝早食一粒，飯後食。呢個係示例標籤，唔係你嘅藥，請照藥袋指示。",cat:"medicine",lang:"yue",expiry:"",dots:2,note:"",created:Date.now()-3000},
-   {id:"s2",sample:true,title:"重要文件（示例）",speak:"重要文件夾。入面有身份證副本同覆診紙，唔好掉。",cat:"document",lang:"yue",expiry:"",dots:3,note:"",created:Date.now()-2000},
+   {id:"s2",sample:true,title:"重要文件（示例）",speak:"重要文件夾。入面有覆診紙同重要信件，唔好掉。",cat:"document",lang:"yue",expiry:"",dots:3,note:"",created:Date.now()-2000},
    {id:"s3",sample:true,title:"豉油（示例）",speak:"豉油，鹹嘅。唔好同生抽老抽搞亂，呢支係生抽。",cat:"kitchen",lang:"yue",expiry:"",dots:1,note:"",created:Date.now()-1000}
   ];saveTags();
 }
@@ -337,6 +339,7 @@ function speak(text,tagLang){
 }
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=updateVoiceStatus;
 function qrSvg(text,cell){
+  if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs["UTF-8"])qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
   const qr=qrcode(0,"M");qr.addData(text,"Byte");qr.make();
   return qr.createSvgTag({cellSize:cell||6,margin:8,scalable:true});
 }
@@ -361,7 +364,7 @@ function printTags(list){
 }
 function updateCharCount(){
   const n=document.getElementById("fSpeak").value.length;
-  document.getElementById("charCount").textContent=t("chars")(n);
+  document.getElementById("charCount").textContent=t("chars")(n)+(n>180?({hant:"・太長 QR 會好密、難掃，建議 180 字內",hans:"・太长 QR 会好密、难扫，建议 180 字内",en:" · Long text makes a dense, hard-to-scan QR; under 180 chars is better"}[lang]):"");
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("vt-lang",lang);render()});
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;localStorage.setItem("vt-mode",mode);render()});
@@ -436,7 +439,7 @@ document.getElementById("importFile").addEventListener("change",async e=>{
     const arr=Array.isArray(data)?data:data.tags;
     if(!Array.isArray(arr))throw 0;
     let n=0;
-    for(const x of arr){if(x&&x.title&&x.speak){tags.unshift({id:"t"+Date.now()+"-"+n,created:Date.now(),cat:CAT_COLORS[x.cat]?x.cat:"other",lang:x.lang||"yue",expiry:x.expiry||"",dots:+x.dots||0,note:x.note||"",title:String(x.title).slice(0,60),speak:String(x.speak).slice(0,400)});n++}}
+    for(const x of arr){if(x&&x.title&&x.speak){tags.unshift({id:"t"+Date.now()+"-"+n,created:Date.now(),cat:CAT_COLORS[x.cat]?x.cat:"other",lang:["yue","cmn","en"].includes(x.lang)?x.lang:"yue",expiry:/^\d{4}-\d{2}-\d{2}$/.test(x.expiry||"")?x.expiry:"",dots:Math.min(6,Math.max(0,+x.dots||0)),note:x.note||"",title:String(x.title).slice(0,60),speak:String(x.speak).slice(0,400)});n++}}
     saveTags();render();announce(t("importOk")(n));
   }catch(err){announce(t("importBad"));alert(t("importBad"))}
   e.target.value="";
@@ -449,25 +452,26 @@ document.getElementById("dictateBtn").onclick=()=>{
   r.onerror=()=>alert(t("dictateNo"));
   r.start();
 };
-let scanning=false,stream=null;
+let scanning=false,stream=null,scanTimer=null;
+function stopScan(){scanning=false;clearTimeout(scanTimer);if(stream)stream.getTracks().forEach(tr=>tr.stop());stream=null;document.getElementById("cam").hidden=true}
 document.getElementById("scanBtn").onclick=async()=>{
   const notice=document.getElementById("scanNotice");
   if(!("BarcodeDetector" in window)||!navigator.mediaDevices){
     notice.hidden=false;notice.textContent=t("scanUnsupported");speak(t("scanUnsupported"),"yue");return;
   }
-  if(scanning)return;
+  if(scanning){stopScan();notice.hidden=true;return}
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
     const video=document.getElementById("cam");
     video.srcObject=stream;video.hidden=false;await video.play();
-    scanning=true;notice.hidden=false;notice.textContent=t("scanStart");
+    scanning=true;notice.hidden=false;notice.textContent=t("scanStart");scanTimer=setTimeout(()=>{if(scanning){stopScan();notice.textContent=t("scanFail")}},60000);
     const detector=new BarcodeDetector({formats:["qr_code"]});
     const tick=async()=>{
       if(!scanning)return;
       try{
         const codes=await detector.detect(video);
         if(codes.length){
-          scanning=false;stream.getTracks().forEach(tr=>tr.stop());video.hidden=true;
+          stopScan();
           notice.textContent=t("scanned");
           speak(parsePayload(codes[0].rawValue),"yue");return;
         }

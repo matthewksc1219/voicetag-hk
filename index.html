@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>語音標籤通 VoiceTag HK</title>
+<meta name="description" content="家人整大字 QR 語音標籤，本機掃描廣東話朗讀。唔使帳戶、唔上傳、冇廣告。">
+<meta name="theme-color" content="#0b6e5d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#17302b;--muted:#5a6d68;--brand:#0b6e5d;--brand2:#e8873a;--line:#ddd5c6;--danger:#b3261e;--warn:#8a5a00;--warnbg:#fff3d6;--radius:18px;--fs:18px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:-apple-system,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body.dark{--bg:#12201d;--card:#1c2f2b;--ink:#eef6f3;--muted:#b8cbc5;--line:#38514b;--warnbg:#3d3418}
+body.contrast{--bg:#000;--card:#000;--ink:#fff;--muted:#fff;--brand:#00e0b0;--brand2:#ffd400;--line:#fff;--warnbg:#222}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);padding:.5rem .9rem calc(.5rem + env(safe-area-inset-top,0px))}
+.hrow{display:flex;align-items:center;gap:.7rem;max-width:1100px;margin:auto}
+.logo{width:46px;height:46px;flex:0 0 auto}
+h1{font-size:1.25rem;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:.82rem}
+.spacer{flex:1}
+main{max-width:1100px;margin:auto;padding:1rem .9rem 6rem}
+.hero{background:linear-gradient(135deg,var(--brand),#0a4f5e);color:#fff;border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:1rem}
+body.contrast .hero{background:#000;border:2px solid #fff}
+.hero h2{margin:.1rem 0 .4rem;font-size:1.45rem}
+.hero p{margin:.2rem 0}
+.big-actions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+button,.btn{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--brand);background:var(--card);color:var(--ink);padding:.65rem 1rem;min-height:52px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.primary{background:var(--brand);color:#fff;font-weight:700}
+body.contrast .primary{color:#000}
+.accent{background:var(--brand2);border-color:var(--brand2);color:#231300;font-weight:700}
+.big{font-size:1.2rem;font-weight:700;padding:1.1rem .6rem;min-height:84px}
+.danger{border-color:var(--danger);color:var(--danger)}
+.small{min-height:44px;padding:.35rem .7rem;font-size:.92rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.seg{display:inline-flex;border:2px solid var(--brand);border-radius:14px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:48px}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff;font-weight:700}
+body.contrast .seg button[aria-pressed="true"]{color:#000}
+section.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin:1rem 0}
+section.card>h2{margin-top:0;font-size:1.25rem}
+label{display:block;font-weight:700;margin:.8rem 0 .3rem}
+input,select,textarea{width:100%;font:inherit;padding:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:96px}
+.hint{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.tag{border:2px solid var(--line);border-left:12px solid var(--brand);border-radius:16px;padding:.9rem;background:var(--card)}
+.tag h3{margin:.1rem 0;font-size:1.3rem;overflow-wrap:anywhere}
+.tag .meta{color:var(--muted);font-size:.92rem}
+.tag .speak{overflow-wrap:anywhere}
+.tag .row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:.85rem}
+body.dark .badge,body.contrast .badge{color:var(--brand2)}
+.dots{display:inline-grid;grid-template-columns:repeat(2,14px);gap:5px;vertical-align:middle;margin-left:.4rem}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.on{background:var(--ink)}
+.qrbox{text-align:center}
+.qrbox canvas,.qrbox img,.qrbox svg{max-width:100%;height:auto;background:#fff;padding:8px;border-radius:8px}
+details{margin:.8rem 0}
+summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+.notice{background:var(--warnbg);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
+.adv-only{display:none}
+body.advanced .adv-only{display:block}
+body.advanced .adv-flex{display:flex}
+.adv-flex{display:none}
+footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
+#printArea{display:none}
+.sheet{display:grid;gap:6mm}
+.sheet.s{grid-template-columns:repeat(3,1fr)}
+.sheet.m{grid-template-columns:repeat(2,1fr)}
+.sheet.l{grid-template-columns:1fr}
+.plabel{border:1.5px dashed #888;border-radius:4mm;padding:4mm;text-align:center;color:#000;background:#fff;break-inside:avoid}
+.plabel h3{margin:2mm 0;font-size:20pt}
+.plabel .pmeta{font-size:11pt}
+.plabel canvas,.plabel svg{width:38mm;height:38mm}
+.sheet.l .plabel canvas,.sheet.l .plabel svg{width:60mm;height:60mm}
+.sheet.s .plabel canvas,.sheet.s .plabel svg{width:28mm;height:28mm}
+@media(max-width:560px){.big-actions{grid-template-columns:1fr}h1{font-size:1.02rem}.sub{display:none}.logo{width:36px;height:36px}.seg{flex:0 0 auto}.seg button{padding:.35rem .45rem;min-height:44px}.hrow>div:nth-child(2){min-width:0}h1{overflow-wrap:anywhere}header{padding:.4rem .6rem}.toolbar{gap:.4rem;margin:.35rem 0}main{padding:.7rem .7rem 5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body>*{display:none!important}#printArea{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <img class="logo" src="icons/icon.svg" alt="">
+    <div><h1 data-i18n="appName">語音標籤通 VoiceTag HK</h1><div class="sub" data-i18n="tagline">大字 QR 標籤・掃描即朗讀・唔使帳戶唔上傳</div></div>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="hant" aria-pressed="true">繁</button><button type="button" data-lang="hans" aria-pressed="false">简</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="hrow toolbar">
+    <div class="seg" role="group" id="modeSeg">
+      <button type="button" data-mode="general" aria-pressed="true" data-i18n="modeGeneral">一般模式</button><button type="button" data-mode="advanced" aria-pressed="false" data-i18n="modeAdvanced">進階模式</button>
+    </div>
+    <button type="button" class="small" id="fontBtn" data-i18n="fontSize">字體大小</button>
+    <button type="button" class="small" id="themeBtn" data-i18n="theme">深色／高對比</button>
+    <span class="hint">v1.0.0</span>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h2 data-i18n="heroTitle">貼一張，掃一掃，聽得明</h2>
+    <p data-i18n="heroText">家人或照顧者為藥樽、文件、衣物、廚房用品整大字標籤；用家掃 QR 就會用廣東話讀出嚟。所有資料只存喺呢部裝置。</p>
+  </div>
+
+  <div class="big-actions">
+    <button type="button" class="big primary" id="scanBtn">📷 <span data-i18n="scanRead">掃描標籤朗讀</span></button>
+    <button type="button" class="big accent" id="addBtn">➕ <span data-i18n="makeNew">整新標籤</span></button>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="stopBtn">⏹ <span data-i18n="stopRead">停止朗讀</span></button>
+    <button type="button" id="testVoiceBtn">🔊 <span data-i18n="testVoice">試聽廣東話</span></button>
+    <span class="hint" id="voiceStatus" role="status"></span>
+  </div>
+  <div class="notice" id="scanNotice" hidden></div>
+  <video id="cam" playsinline muted hidden style="width:100%;border-radius:16px"></video>
+
+  <section class="card" id="listCard">
+    <h2 data-i18n="myTags">我的標籤</h2>
+    <div class="toolbar adv-flex">
+      <input id="search" type="search" style="flex:2;min-width:160px">
+      <select id="filterCat" style="flex:1;min-width:140px"></select>
+      <select id="sortSel" style="flex:1;min-width:140px">
+        <option value="new" data-i18n="sortNew">最新優先</option>
+        <option value="expiry" data-i18n="sortExpiry">到期日優先</option>
+        <option value="title" data-i18n="sortTitle">名稱</option>
+      </select>
+    </div>
+    <p class="hint" id="countLine"></p>
+    <div class="grid" id="tagGrid"></div>
+    <p class="hint" id="emptyLine" hidden data-i18n="empty">未有標籤。撳「整新標籤」開始。</p>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2 id="formTitle" data-i18n="makeNew">整新標籤</h2>
+    <form id="tagForm">
+      <input type="hidden" id="fId">
+      <label for="fTitle" data-i18n="fTitle">標籤名稱（大字印出）*</label>
+      <input id="fTitle" required maxlength="60" autocomplete="off">
+      <label for="fSpeak" data-i18n="fSpeak">朗讀內容（掃描時讀出）*</label>
+      <textarea id="fSpeak" required maxlength="400"></textarea>
+      <div class="toolbar">
+        <button type="button" class="small" id="dictateBtn">🎙 <span data-i18n="dictate">語音輸入</span></button>
+        <button type="button" class="small" id="previewBtn">🔊 <span data-i18n="preview">試聽</span></button>
+        <span class="hint" id="charCount"></span>
+      </div>
+      <label for="fCat" data-i18n="fCat">類別</label>
+      <select id="fCat"></select>
+      <div class="adv-only">
+        <label for="fLang" data-i18n="fLang">朗讀語言</label>
+        <select id="fLang">
+          <option value="yue" data-i18n="langYue">廣東話</option>
+          <option value="cmn" data-i18n="langCmn">普通話</option>
+          <option value="en" data-i18n="langEn">English</option>
+        </select>
+        <label for="fExpiry" data-i18n="fExpiry">到期／覆核日期（可選）</label>
+        <input id="fExpiry" type="date">
+        <label for="fDots" data-i18n="fDots">觸感定位點（貼凸點貼紙對照）</label>
+        <select id="fDots">
+          <option value="0" data-i18n="dots0">唔用</option>
+          <option value="1">1 ●</option><option value="2">2 ●●</option><option value="3">3 ●●●</option>
+          <option value="4">4 ●●●●</option><option value="5">5 ●●●●●</option><option value="6">6 ●●●●●●</option>
+        </select>
+        <label for="fNote" data-i18n="fNote">備註（只存本機，唔入 QR）</label>
+        <input id="fNote" maxlength="120" autocomplete="off">
+      </div>
+      <div class="toolbar">
+        <button type="submit" class="primary" data-i18n="save">儲存標籤</button>
+        <button type="button" id="cancelEdit" hidden data-i18n="cancel">取消編輯</button>
+      </div>
+      <p class="hint" data-i18n="privacyNote">私隱：標籤內容只存喺呢部裝置，唔上傳、唔使帳戶。QR 入面係純文字，任何掃描器都讀到，請勿放入身份證號碼、密碼等敏感資料。</p>
+    </form>
+  </section>
+
+  <section class="card qrbox" id="qrCard" hidden>
+    <h2 id="qrTitle"></h2>
+    <div id="qrBox" role="img"></div>
+    <p class="hint" data-i18n="qrHint">列印或截圖貼喺物品上。掃描後會讀出朗讀內容。</p>
+    <div class="toolbar" style="justify-content:center">
+      <button type="button" class="primary" id="printOneBtn" data-i18n="printThis">列印呢張</button>
+      <button type="button" id="downloadQrBtn" data-i18n="downloadQr">下載 QR 圖</button>
+      <button type="button" id="closeQrBtn" data-i18n="close">關閉</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="printTitle">列印標籤紙</h2>
+    <p class="hint" data-i18n="printHint">揀尺寸後列印全部（進階模式可先搜尋篩選）。沿虛線剪出，貼上物品；觸感點位置可貼凸點貼紙，方便摸到定位。</p>
+    <div class="toolbar">
+      <select id="printSize" style="max-width:220px">
+        <option value="s" data-i18n="sizeS">細（每行 3 張）</option>
+        <option value="m" selected data-i18n="sizeM">中（每行 2 張）</option>
+        <option value="l" data-i18n="sizeL">大（每行 1 張）</option>
+      </select>
+      <button type="button" class="primary" id="printAllBtn">🖨 <span data-i18n="printAll">列印標籤</span></button>
+    </div>
+    <details class="adv-only">
+      <summary data-i18n="dataTitle">備份／還原（進階）</summary>
+      <p class="hint" data-i18n="dataHint">匯出 JSON 備份到自己裝置；匯入會合併標籤。檔案含標籤內容，請自己保管。</p>
+      <div class="toolbar">
+        <button type="button" id="exportBtn" data-i18n="exportBtn">匯出備份</button>
+        <label class="btn" style="margin:0" for="importFile" data-i18n="importBtn">匯入備份</label>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <label for="rateRange" data-i18n="rate">朗讀速度</label>
+      <input id="rateRange" type="range" min="0.6" max="1.4" step="0.1" value="0.95">
+    </details>
+    <details>
+      <summary data-i18n="helpTitle">點樣用／常見問題</summary>
+      <div id="helpBody"></div>
+    </details>
+    <div class="notice" data-i18n="medicalNote">藥物提醒：標籤只作辨認同提醒，唔取代藥袋標籤同醫生／藥劑師指示；服用前請核對名稱同劑量。如有疑問請問藥劑師。</div>
+  </section>
+</main>
+<footer><span data-i18n="footer">語音標籤通 VoiceTag HK v1.0.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用</span></footer>
+<div id="printArea" aria-hidden="true"></div>
+<div id="live" aria-live="polite" class="hint" style="position:absolute;left:-9999px"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+"use strict";
+const I18N={
+hant:{appName:"語音標籤通 VoiceTag HK",tagline:"大字 QR 標籤・掃描即朗讀・唔使帳戶唔上傳",modeGeneral:"一般模式",modeAdvanced:"進階模式",fontSize:"字體大小",theme:"深色／高對比",heroTitle:"貼一張，掃一掃，聽得明",heroText:"家人或照顧者為藥樽、文件、衣物、廚房用品整大字標籤；用家掃 QR 就會用廣東話讀出嚟。所有資料只存喺呢部裝置。",scanRead:"掃描標籤朗讀",makeNew:"整新標籤",stopRead:"停止朗讀",testVoice:"試聽廣東話",myTags:"我的標籤",sortNew:"最新優先",sortExpiry:"到期日優先",sortTitle:"名稱",empty:"未有標籤。撳「整新標籤」開始。",fTitle:"標籤名稱（大字印出）*",fSpeak:"朗讀內容（掃描時讀出）*",dictate:"語音輸入",preview:"試聽",fCat:"類別",fLang:"朗讀語言",langYue:"廣東話",langCmn:"普通話",langEn:"English",fExpiry:"到期／覆核日期（可選）",fDots:"觸感定位點（貼凸點貼紙對照）",dots0:"唔用",fNote:"備註（只存本機，唔入 QR）",save:"儲存標籤",cancel:"取消編輯",privacyNote:"私隱：標籤內容只存喺呢部裝置，唔上傳、唔使帳戶。QR 入面係純文字，任何掃描器都讀到，請勿放入身份證號碼、密碼等敏感資料。",qrHint:"列印或截圖貼喺物品上。掃描後會讀出朗讀內容。",printThis:"列印呢張",downloadQr:"下載 QR 圖",close:"關閉",printTitle:"列印標籤紙",printHint:"揀尺寸後列印全部（進階模式可先搜尋篩選）。沿虛線剪出，貼上物品；觸感點位置可貼凸點貼紙，方便摸到定位。",sizeS:"細（每行 3 張）",sizeM:"中（每行 2 張）",sizeL:"大（每行 1 張）",printAll:"列印標籤",dataTitle:"備份／還原（進階）",dataHint:"匯出 JSON 備份到自己裝置；匯入會合併標籤。檔案含標籤內容，請自己保管。",exportBtn:"匯出備份",importBtn:"匯入備份",rate:"朗讀速度",helpTitle:"點樣用／常見問題",medicalNote:"藥物提醒：標籤只作辨認同提醒，唔取代藥袋標籤同醫生／藥劑師指示；服用前請核對名稱同劑量。如有疑問請問藥劑師。",footer:"語音標籤通 VoiceTag HK v1.0.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用",searchPh:"搜尋標籤…",allCats:"全部類別",read:"朗讀",showQr:"睇 QR",edit:"編輯",dup:"複製",del:"刪除",count:n=>`共 ${n} 張標籤`,expired:"已到期",dueSoon:d=>`${d} 日內到期`,expiryLabel:"到期／覆核：",sample:"示例",saved:"已儲存",deleted:"已刪除",confirmDel:t=>`確定刪除「${t}」？`,needTitle:"請填標籤名稱同朗讀內容",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`廣東話語音：${v}`,voiceNone:"未搵到廣東話語音，會用裝置預設中文語音；可喺系統設定加廣東話語音。",scanUnsupported:"呢部裝置瀏覽器唔支援直接掃描（iPhone Safari 常見）。請用相機 App 掃 QR 讀文字，或喺下面「我的標籤」直接撳朗讀。",scanStart:"請將 QR 對準鏡頭…",scanFail:"開唔到鏡頭，請檢查權限，或直接撳標籤朗讀。",scanned:"掃描成功，朗讀中",dictateNo:"呢部裝置唔支援語音輸入，請打字。",importOk:n=>`已匯入 ${n} 張標籤`,importBad:"檔案格式唔啱，匯入失敗",exported:"已匯出備份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 藥物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 廚房",other:"🏷 其他"},help:"<ol><li>照顧者撳「整新標籤」，填名稱同想讀出嘅說話，儲存。</li><li>撳「睇 QR」列印，剪出貼喺藥樽、文件夾、衣物或廚房用品。</li><li>用家撳「掃描標籤朗讀」對準 QR，就會讀出嚟；唔支援掃描嘅裝置可直接撳標籤嘅「朗讀」。</li><li>觸感定位點：按標籤上嘅點數貼凸點貼紙，摸到就知邊度係 QR 附近。</li></ol><p>同 Seeing AI、NaviLens、PenFriend 比較：嗰啲分別係 AI 讀相機畫面、機構標示碼、專用硬件；本程式專注家人自製廣東話大字標籤，免費、唔使帳戶、資料唔上傳。缺口：QR 要對準掃描，唔及 NaviLens 遠距離偵測；相機掃描支援視裝置而定。</p>"},
+hans:{appName:"语音标签通 VoiceTag HK",tagline:"大字 QR 标签・扫描即朗读・不用账户不上载",modeGeneral:"一般模式",modeAdvanced:"进阶模式",fontSize:"字体大小",theme:"深色／高对比",heroTitle:"贴一张，扫一扫，听得明",heroText:"家人或照顾者为药瓶、文件、衣物、厨房用品做大字标签；用户扫 QR 就会用广东话读出来。所有资料只存这部装置。",scanRead:"扫描标签朗读",makeNew:"做新标签",stopRead:"停止朗读",testVoice:"试听广东话",myTags:"我的标签",sortNew:"最新优先",sortExpiry:"到期日优先",sortTitle:"名称",empty:"未有标签。按「做新标签」开始。",fTitle:"标签名称（大字印出）*",fSpeak:"朗读内容（扫描时读出）*",dictate:"语音输入",preview:"试听",fCat:"类别",fLang:"朗读语言",langYue:"广东话",langCmn:"普通话",langEn:"English",fExpiry:"到期／复核日期（可选）",fDots:"触感定位点（贴凸点贴纸对照）",dots0:"不用",fNote:"备注（只存本机，不入 QR）",save:"储存标签",cancel:"取消编辑",privacyNote:"私隐：标签内容只存这部装置，不上载、不用账户。QR 内是纯文字，任何扫描器都读到，请勿放入身份证号码、密码等敏感资料。",qrHint:"打印或截图贴在物品上。扫描后会读出朗读内容。",printThis:"打印这张",downloadQr:"下载 QR 图",close:"关闭",printTitle:"打印标签纸",printHint:"选尺寸后打印全部（进阶模式可先搜寻筛选）。沿虚线剪出，贴上物品；触感点位置可贴凸点贴纸，方便摸到定位。",sizeS:"细（每行 3 张）",sizeM:"中（每行 2 张）",sizeL:"大（每行 1 张）",printAll:"打印标签",dataTitle:"备份／还原（进阶）",dataHint:"汇出 JSON 备份到自己装置；汇入会合并标签。档案含标签内容，请自己保管。",exportBtn:"汇出备份",importBtn:"汇入备份",rate:"朗读速度",helpTitle:"怎样用／常见问题",medicalNote:"药物提醒：标签只作辨认和提醒，不取代药袋标签和医生／药剂师指示；服用前请核对名称和剂量。如有疑问请问药剂师。",footer:"语音标签通 VoiceTag HK v1.0.0・免费・无广告・开源（MIT）・首次开启需要网络，之后可离线使用",searchPh:"搜寻标签…",allCats:"全部类别",read:"朗读",showQr:"看 QR",edit:"编辑",dup:"复制",del:"删除",count:n=>`共 ${n} 张标签`,expired:"已到期",dueSoon:d=>`${d} 日内到期`,expiryLabel:"到期／复核：",sample:"示例",saved:"已储存",deleted:"已删除",confirmDel:t=>`确定删除「${t}」？`,needTitle:"请填标签名称和朗读内容",testText:"你好，呢个系语音标签通。扫描标签，我就会读畀你听。",voiceOk:v=>`广东话语音：${v}`,voiceNone:"未找到广东话语音，会用装置预设中文语音；可在系统设定加广东话语音。",scanUnsupported:"这部装置浏览器不支持直接扫描（iPhone Safari 常见）。请用相机 App 扫 QR 读文字，或在下面「我的标签」直接按朗读。",scanStart:"请将 QR 对准镜头…",scanFail:"开不到镜头，请检查权限，或直接按标签朗读。",scanned:"扫描成功，朗读中",dictateNo:"这部装置不支持语音输入，请打字。",importOk:n=>`已汇入 ${n} 张标签`,importBad:"档案格式不对，汇入失败",exported:"已汇出备份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 药物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 厨房",other:"🏷 其他"},help:"<ol><li>照顾者按「做新标签」，填名称和想读出的话，储存。</li><li>按「看 QR」打印，剪出贴在药瓶、文件夹、衣物或厨房用品。</li><li>用户按「扫描标签朗读」对准 QR，就会读出来；不支持扫描的装置可直接按标签的「朗读」。</li><li>触感定位点：按标签上的点数贴凸点贴纸，摸到就知哪里是 QR 附近。</li></ol><p>与 Seeing AI、NaviLens、PenFriend 比较：那些分别是 AI 读相机画面、机构标示码、专用硬件；本程序专注家人自制广东话大字标签，免费、不用账户、资料不上载。缺口：QR 要对准扫描，不及 NaviLens 远距离侦测；相机扫描支援视装置而定。</p>"},
+en:{appName:"VoiceTag HK",tagline:"Large-print QR labels, scan to hear it read aloud. No account, no upload.",modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",fontSize:"Text size",theme:"Dark / contrast",heroTitle:"Stick it, scan it, hear it",heroText:"Family or carers make large-print labels for medicine bottles, documents, clothes and kitchen items. Scanning the QR reads it aloud in Cantonese. Everything stays on this device.",scanRead:"Scan a label",makeNew:"Make a label",stopRead:"Stop reading",testVoice:"Test Cantonese voice",myTags:"My labels",sortNew:"Newest first",sortExpiry:"Expiry first",sortTitle:"Name",empty:"No labels yet. Tap “Make a label” to start.",fTitle:"Label name (printed large) *",fSpeak:"Words to read aloud when scanned *",dictate:"Voice input",preview:"Preview",fCat:"Category",fLang:"Reading language",langYue:"Cantonese",langCmn:"Mandarin",langEn:"English",fExpiry:"Expiry / review date (optional)",fDots:"Tactile locator dots (match raised-dot stickers)",dots0:"None",fNote:"Note (kept on device, not in QR)",save:"Save label",cancel:"Cancel editing",privacyNote:"Privacy: labels stay on this device only. No upload, no account. The QR holds plain text any scanner can read, so never put ID numbers or passwords in it.",qrHint:"Print or screenshot and stick it on the item. Scanning reads the words aloud.",printThis:"Print this one",downloadQr:"Download QR image",close:"Close",printTitle:"Print label sheets",printHint:"Pick a size and print all (filter first in Advanced mode). Cut along the dashed lines. Add raised-dot stickers at the dot pattern to find the QR by touch.",sizeS:"Small (3 per row)",sizeM:"Medium (2 per row)",sizeL:"Large (1 per row)",printAll:"Print labels",dataTitle:"Backup / restore (advanced)",dataHint:"Export a JSON backup to your own device; importing merges labels. The file contains label contents, keep it safe.",exportBtn:"Export backup",importBtn:"Import backup",rate:"Reading speed",helpTitle:"How to use / FAQ",medicalNote:"Medicine note: labels are for identification and reminders only. They do not replace the pharmacy label or doctor/pharmacist instructions. Check name and dose before taking.",footer:"VoiceTag HK v1.0.0 · Free · No ads · Open source (MIT) · First open needs internet, then works offline",searchPh:"Search labels…",allCats:"All categories",read:"Read aloud",showQr:"Show QR",edit:"Edit",dup:"Duplicate",del:"Delete",count:n=>`${n} label(s)`,expired:"Expired",dueSoon:d=>`Due within ${d} day(s)`,expiryLabel:"Expiry / review: ",sample:"Sample",saved:"Saved",deleted:"Deleted",confirmDel:t=>`Delete “${t}”?`,needTitle:"Please fill in the label name and words to read",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`Cantonese voice: ${v}`,voiceNone:"No Cantonese voice found; the device default Chinese voice will be used. Add a Cantonese voice in system settings.",scanUnsupported:"This browser cannot scan directly (common on iPhone Safari). Use the Camera app to scan the QR, or tap Read aloud on a label below.",scanStart:"Point the camera at the QR code…",scanFail:"Could not open the camera. Check permission, or tap a label to read it.",scanned:"Scanned. Reading aloud",dictateNo:"Voice input is not supported on this device. Please type.",importOk:n=>`Imported ${n} label(s)`,importBad:"That file is not a valid backup",exported:"Backup exported",chars:n=>`${n} / 400 characters`,cats:{medicine:"💊 Medicine",food:"🍚 Food",clothes:"👕 Clothes",document:"📁 Documents",kitchen:"🍳 Kitchen",other:"🏷 Other"},help:"<ol><li>Carer taps “Make a label”, fills in the name and words to read, and saves.</li><li>Tap “Show QR”, print, cut out and stick on the bottle, folder, clothes or kitchen item.</li><li>User taps “Scan a label” and points at the QR to hear it. On devices without scanning, tap Read aloud on the label.</li><li>Tactile dots: add raised-dot stickers matching the printed pattern so the QR can be found by touch.</li></ol><p>Compared with Seeing AI, NaviLens and PenFriend (camera AI, institutional codes, dedicated hardware), this app focuses on family-made Cantonese large-print labels: free, no account, nothing uploaded. Limits: QR needs aiming, unlike NaviLens long-range detection; camera scanning depends on the device.</p>"}
+};
+const CAT_COLORS={medicine:"#b3261e",food:"#e8873a",clothes:"#5b5bd6",document:"#0a4f5e",kitchen:"#0b6e5d",other:"#666"};
+let lang=localStorage.getItem("vt-lang")||"hant";
+let mode=localStorage.getItem("vt-mode")||"general";
+let fontStep=+(localStorage.getItem("vt-font")||0);
+let theme=localStorage.getItem("vt-theme")||"";
+let rate=+(localStorage.getItem("vt-rate")||0.95);
+let tags=[];
+try{tags=JSON.parse(localStorage.getItem("vt-tags")||"null")}catch(e){tags=null}
+if(!Array.isArray(tags)){
+  tags=[
+   {id:"s1",sample:true,title:"血壓藥（示例）",speak:"血壓藥。朝早食一粒，飯後食。呢個係示例標籤，唔係你嘅藥，請照藥袋指示。",cat:"medicine",lang:"yue",expiry:"",dots:2,note:"",created:Date.now()-3000},
+   {id:"s2",sample:true,title:"重要文件（示例）",speak:"重要文件夾。入面有身份證副本同覆診紙，唔好掉。",cat:"document",lang:"yue",expiry:"",dots:3,note:"",created:Date.now()-2000},
+   {id:"s3",sample:true,title:"豉油（示例）",speak:"豉油，鹹嘅。唔好同生抽老抽搞亂，呢支係生抽。",cat:"kitchen",lang:"yue",expiry:"",dots:1,note:"",created:Date.now()-1000}
+  ];saveTags();
+}
+function saveTags(){localStorage.setItem("vt-tags",JSON.stringify(tags))}
+function t(k){const v=I18N[lang][k];return v===undefined?k:v}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function payload(tag){return "VoiceTag HK\n"+tag.title+"\n"+tag.speak+(tag.expiry?"\n"+t("expiryLabel")+tag.expiry:"")}
+function parsePayload(text){
+  const lines=String(text||"").trim().split(/\n+/);
+  if(lines[0]==="VoiceTag HK"&&lines.length>=3)return lines.slice(2).join("。");
+  return String(text||"").trim();
+}
+function dotsHtml(n){if(!n)return"";let h='<span class="dots" aria-hidden="true">';for(let i=0;i<6;i++)h+=`<i class="${i<n?"on":""}"></i>`;return h+"</span>"}
+function expiryBadge(tag){
+  if(!tag.expiry)return"";
+  const days=Math.ceil((new Date(tag.expiry+"T23:59:59")-Date.now())/86400000);
+  if(days<0)return `<span class="badge">${t("expired")} ${esc(tag.expiry)}</span>`;
+  if(days<=7)return `<span class="badge">${t("dueSoon")(days)} ${esc(tag.expiry)}</span>`;
+  return `<span class="meta">${t("expiryLabel")}${esc(tag.expiry)}</span>`;
+}
+function filtered(){
+  let list=tags.slice();
+  if(document.body.classList.contains("advanced")){
+    const q=document.getElementById("search").value.trim().toLowerCase();
+    const c=document.getElementById("filterCat").value;
+    if(q)list=list.filter(x=>(x.title+x.speak+x.note).toLowerCase().includes(q));
+    if(c)list=list.filter(x=>x.cat===c);
+    const s=document.getElementById("sortSel").value;
+    if(s==="expiry")list.sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"));
+    else if(s==="title")list.sort((a,b)=>a.title.localeCompare(b.title,"zh-Hant"));
+    else list.sort((a,b)=>b.created-a.created);
+  }else list.sort((a,b)=>b.created-a.created);
+  return list;
+}
+function render(){
+  document.documentElement.lang=lang==="en"?"en":lang==="hans"?"zh-Hans":"zh-Hant-HK";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  document.body.classList.toggle("advanced",mode==="advanced");
+  document.body.classList.toggle("dark",theme==="dark");
+  document.body.classList.toggle("contrast",theme==="contrast");
+  document.documentElement.style.setProperty("--fs",["18px","20px","23px"][fontStep%3]);
+  const catSel=document.getElementById("fCat"),fil=document.getElementById("filterCat");
+  const cur=catSel.value||"other",curF=fil.value;
+  catSel.innerHTML=Object.keys(CAT_COLORS).map(c=>`<option value="${c}">${t("cats")[c]}</option>`).join("");
+  catSel.value=cur;
+  fil.innerHTML=`<option value="">${t("allCats")}</option>`+Object.keys(CAT_COLORS).map(c=>`<option value="${c}">${t("cats")[c]}</option>`).join("");
+  fil.value=curF;
+  document.getElementById("search").placeholder=t("searchPh");
+  document.getElementById("helpBody").innerHTML=t("help");
+  document.getElementById("rateRange").value=rate;
+  const list=filtered();
+  document.getElementById("countLine").textContent=t("count")(list.length);
+  document.getElementById("emptyLine").hidden=list.length>0;
+  document.getElementById("tagGrid").innerHTML=list.map(tag=>`
+   <article class="tag" style="border-left-color:${CAT_COLORS[tag.cat]||"#666"}">
+     <div class="meta">${t("cats")[tag.cat]||""}${tag.sample?" · "+t("sample"):""}${dotsHtml(tag.dots)}</div>
+     <h3>${esc(tag.title)}</h3>
+     <p class="speak">${esc(tag.speak)}</p>
+     ${expiryBadge(tag)}${tag.note?`<div class="meta">${esc(tag.note)}</div>`:""}
+     <div class="row">
+       <button type="button" class="primary" data-act="read" data-id="${tag.id}">🔊 ${t("read")}</button>
+       <button type="button" data-act="qr" data-id="${tag.id}">${t("showQr")}</button>
+       <button type="button" class="small" data-act="edit" data-id="${tag.id}">${t("edit")}</button>
+       <button type="button" class="small adv-only" data-act="dup" data-id="${tag.id}">${t("dup")}</button>
+       <button type="button" class="small danger" data-act="del" data-id="${tag.id}">${t("del")}</button>
+     </div>
+   </article>`).join("");
+  updateCharCount();updateVoiceStatus();
+}
+function announce(msg){document.getElementById("live").textContent=msg}
+function pickVoice(tagLang){
+  const vs=speechSynthesis.getVoices();
+  const prefs=tagLang==="en"?["en"]:tagLang==="cmn"?["zh-cn","cmn","zh-tw","zh"]:["yue","zh-hk","zh-tw","zh"];
+  for(const p of prefs){const v=vs.find(v=>v.lang.toLowerCase().startsWith(p));if(v)return v}
+  return null;
+}
+function updateVoiceStatus(){
+  if(!("speechSynthesis" in window))return;
+  const v=pickVoice("yue");
+  document.getElementById("voiceStatus").textContent=v?t("voiceOk")(v.name):t("voiceNone");
+}
+function speak(text,tagLang){
+  if(!("speechSynthesis" in window)){announce(t("voiceNone"));return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(tagLang||"yue");
+  if(v){u.voice=v;u.lang=v.lang}else u.lang=tagLang==="en"?"en":tagLang==="cmn"?"zh-CN":"yue-Hant-HK";
+  u.rate=rate;
+  setTimeout(()=>speechSynthesis.speak(u),60);
+}
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=updateVoiceStatus;
+function qrSvg(text,cell){
+  const qr=qrcode(0,"M");qr.addData(text,"Byte");qr.make();
+  return qr.createSvgTag({cellSize:cell||6,margin:8,scalable:true});
+}
+let currentQrTag=null;
+function showQr(tag){
+  currentQrTag=tag;
+  document.getElementById("qrCard").hidden=false;
+  document.getElementById("qrTitle").textContent=tag.title;
+  const box=document.getElementById("qrBox");
+  box.setAttribute("aria-label",tag.title);
+  try{box.innerHTML=qrSvg(payload(tag),7)}catch(e){box.textContent=payload(tag)}
+  document.getElementById("qrCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function printTags(list){
+  const size=document.getElementById("printSize").value;
+  const area=document.getElementById("printArea");
+  area.innerHTML=`<div class="sheet ${size}">`+list.map(tag=>{
+    let svg="";try{svg=qrSvg(payload(tag),6)}catch(e){svg=esc(payload(tag))}
+    return `<div class="plabel"><div class="pmeta">${t("cats")[tag.cat]||""}</div><h3>${esc(tag.title)}</h3>${svg}<div>${dotsHtml(tag.dots)}</div><div class="pmeta">${tag.expiry?t("expiryLabel")+esc(tag.expiry):""}</div><div class="pmeta">VoiceTag HK</div></div>`;
+  }).join("")+"</div>";
+  setTimeout(()=>window.print(),80);
+}
+function updateCharCount(){
+  const n=document.getElementById("fSpeak").value.length;
+  document.getElementById("charCount").textContent=t("chars")(n);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("vt-lang",lang);render()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;localStorage.setItem("vt-mode",mode);render()});
+document.getElementById("fontBtn").onclick=()=>{fontStep=(fontStep+1)%3;localStorage.setItem("vt-font",fontStep);render()};
+document.getElementById("themeBtn").onclick=()=>{theme=theme===""?"dark":theme==="dark"?"contrast":"";localStorage.setItem("vt-theme",theme);render()};
+document.getElementById("addBtn").onclick=()=>{document.getElementById("formCard").scrollIntoView({behavior:"smooth"});document.getElementById("fTitle").focus()};
+document.getElementById("stopBtn").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel()};
+document.getElementById("testVoiceBtn").onclick=()=>speak(t("testText"),"yue");
+document.getElementById("previewBtn").onclick=()=>speak(document.getElementById("fSpeak").value||t("testText"),document.getElementById("fLang").value);
+document.getElementById("fSpeak").addEventListener("input",updateCharCount);
+["search","filterCat","sortSel"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("rateRange").addEventListener("input",e=>{rate=+e.target.value;localStorage.setItem("vt-rate",rate)});
+document.getElementById("tagForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=document.getElementById("fTitle").value.trim(),sp=document.getElementById("fSpeak").value.trim();
+  if(!title||!sp){announce(t("needTitle"));return}
+  const id=document.getElementById("fId").value;
+  const data={title,speak:sp,cat:document.getElementById("fCat").value,lang:document.getElementById("fLang").value,expiry:document.getElementById("fExpiry").value,dots:+document.getElementById("fDots").value,note:document.getElementById("fNote").value.trim()};
+  let tag;
+  if(id){tag=tags.find(x=>x.id===id);Object.assign(tag,data);delete tag.sample}
+  else{tag={id:"t"+Date.now(),created:Date.now(),...data};tags.unshift(tag)}
+  saveTags();e.target.reset();document.getElementById("fId").value="";
+  document.getElementById("cancelEdit").hidden=true;
+  document.getElementById("formTitle").textContent=t("makeNew");
+  render();announce(t("saved"));showQr(tag);
+});
+document.getElementById("cancelEdit").onclick=()=>{
+  document.getElementById("tagForm").reset();document.getElementById("fId").value="";
+  document.getElementById("cancelEdit").hidden=true;document.getElementById("formTitle").textContent=t("makeNew");render();
+};
+document.getElementById("tagGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-act]");if(!btn)return;
+  const tag=tags.find(x=>x.id===btn.dataset.id);if(!tag)return;
+  if(btn.dataset.act==="read")speak(tag.title+"。"+tag.speak,tag.lang);
+  if(btn.dataset.act==="qr")showQr(tag);
+  if(btn.dataset.act==="edit"){
+    document.getElementById("fId").value=tag.id;
+    document.getElementById("fTitle").value=tag.title;
+    document.getElementById("fSpeak").value=tag.speak;
+    document.getElementById("fCat").value=tag.cat;
+    document.getElementById("fLang").value=tag.lang||"yue";
+    document.getElementById("fExpiry").value=tag.expiry||"";
+    document.getElementById("fDots").value=tag.dots||0;
+    document.getElementById("fNote").value=tag.note||"";
+    document.getElementById("cancelEdit").hidden=false;
+    document.getElementById("formTitle").textContent=t("edit")+"："+tag.title;
+    document.getElementById("formCard").scrollIntoView({behavior:"smooth"});updateCharCount();
+  }
+  if(btn.dataset.act==="dup"){tags.unshift({...tag,id:"t"+Date.now(),created:Date.now(),sample:false});saveTags();render()}
+  if(btn.dataset.act==="del"&&confirm(t("confirmDel")(tag.title))){tags=tags.filter(x=>x.id!==tag.id);saveTags();render();announce(t("deleted"))}
+});
+document.getElementById("closeQrBtn").onclick=()=>{document.getElementById("qrCard").hidden=true};
+document.getElementById("printOneBtn").onclick=()=>{if(currentQrTag)printTags([currentQrTag])};
+document.getElementById("printAllBtn").onclick=()=>printTags(filtered());
+document.getElementById("downloadQrBtn").onclick=()=>{
+  if(!currentQrTag)return;
+  const svg=qrSvg(payload(currentQrTag),10);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+  a.download="voicetag-"+currentQrTag.title.replace(/[^\w\u4e00-\u9fff-]+/g,"_")+".svg";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+document.getElementById("exportBtn").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"VoiceTag HK",version:"1.0.0",tags},null,2)],{type:"application/json"}));
+  a.download="voicetag-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);announce(t("exported"));
+};
+document.getElementById("importFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    const arr=Array.isArray(data)?data:data.tags;
+    if(!Array.isArray(arr))throw 0;
+    let n=0;
+    for(const x of arr){if(x&&x.title&&x.speak){tags.unshift({id:"t"+Date.now()+"-"+n,created:Date.now(),cat:CAT_COLORS[x.cat]?x.cat:"other",lang:x.lang||"yue",expiry:x.expiry||"",dots:+x.dots||0,note:x.note||"",title:String(x.title).slice(0,60),speak:String(x.speak).slice(0,400)});n++}}
+    saveTags();render();announce(t("importOk")(n));
+  }catch(err){announce(t("importBad"));alert(t("importBad"))}
+  e.target.value="";
+});
+document.getElementById("dictateBtn").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert(t("dictateNo"));return}
+  const r=new SR();r.lang="yue-Hant-HK";r.interimResults=false;
+  r.onresult=e=>{const txt=e.results[0][0].transcript;const box=document.getElementById("fSpeak");box.value=(box.value?box.value+"。":"")+txt;updateCharCount()};
+  r.onerror=()=>alert(t("dictateNo"));
+  r.start();
+};
+let scanning=false,stream=null;
+document.getElementById("scanBtn").onclick=async()=>{
+  const notice=document.getElementById("scanNotice");
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices){
+    notice.hidden=false;notice.textContent=t("scanUnsupported");speak(t("scanUnsupported"),"yue");return;
+  }
+  if(scanning)return;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const video=document.getElementById("cam");
+    video.srcObject=stream;video.hidden=false;await video.play();
+    scanning=true;notice.hidden=false;notice.textContent=t("scanStart");
+    const detector=new BarcodeDetector({formats:["qr_code"]});
+    const tick=async()=>{
+      if(!scanning)return;
+      try{
+        const codes=await detector.detect(video);
+        if(codes.length){
+          scanning=false;stream.getTracks().forEach(tr=>tr.stop());video.hidden=true;
+          notice.textContent=t("scanned");
+          speak(parsePayload(codes[0].rawValue),"yue");return;
+        }
+      }catch(e){}
+      requestAnimationFrame(tick);
+    };tick();
+  }catch(e){notice.hidden=false;notice.textContent=t("scanFail")}
+};
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

@@ -19,4 +19,7 @@ ok(true,"json parses");
 function parsePayload(text){const lines=String(text||"").trim().split(/\n+/);if(lines[0]==="VoiceTag HK"&&lines.length>=3)return lines.slice(2).join("。");return String(text||"").trim()}
 ok(parsePayload("VoiceTag HK\n血壓藥\n朝早食一粒")==="朝早食一粒","payload parse");
 ok(parsePayload("普通文字")==="普通文字","generic qr parse");
+ok(html.includes('id="fPlace"')&&html.includes("placeLabel")&&html.includes('sortPlace'),"place field wired");
+ok(html.includes('x.place')&&html.includes('tag.place'),"place in search/payload/print");
+ok(JSON.parse(fs.readFileSync("version.json","utf8")).version==="1.1.0","version 1.1.0");
 process.exit(fail?1:0);

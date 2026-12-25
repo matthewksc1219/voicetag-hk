@@ -102,7 +102,7 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
     </div>
     <button type="button" class="small" id="fontBtn" data-i18n="fontSize">字體大小</button>
     <button type="button" class="small" id="themeBtn" data-i18n="theme">深色／高對比</button>
-    <span class="hint">v1.0.0</span>
+    <span class="hint">v1.1.0</span>
   </div>
 </header>
 
@@ -133,6 +133,7 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
         <option value="new" data-i18n="sortNew">最新優先</option>
         <option value="expiry" data-i18n="sortExpiry">到期日優先</option>
         <option value="title" data-i18n="sortTitle">名稱</option>
+        <option value="place" data-i18n="sortPlace">存放位置</option>
       </select>
     </div>
     <p class="hint" id="countLine"></p>
@@ -155,6 +156,9 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
       </div>
       <label for="fCat" data-i18n="fCat">類別</label>
       <select id="fCat"></select>
+      <label for="fPlace" data-i18n="fPlace">存放位置（可選，例：廚房第二格）</label>
+      <input id="fPlace" maxlength="60" autocomplete="off" list="placeList">
+      <datalist id="placeList"></datalist>
       <div class="adv-only">
         <label for="fLang" data-i18n="fLang">朗讀語言</label>
         <select id="fLang">
@@ -221,7 +225,7 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
     <div class="notice" data-i18n="medicalNote">藥物提醒：標籤只作辨認同提醒，唔取代藥袋標籤同醫生／藥劑師指示；服用前請核對名稱同劑量。如有疑問請問藥劑師。</div>
   </section>
 </main>
-<footer><span data-i18n="footer">語音標籤通 VoiceTag HK v1.0.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用</span></footer>
+<footer><span data-i18n="footer">語音標籤通 VoiceTag HK v1.1.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用</span></footer>
 <div id="printArea" aria-hidden="true"></div>
 <div id="live" aria-live="polite" class="hint" style="position:absolute;left:-9999px"></div>
 
@@ -229,9 +233,9 @@ footer{color:var(--muted);text-align:center;padding:1rem;font-size:.9rem}
 <script>
 "use strict";
 const I18N={
-hant:{appName:"語音標籤通 VoiceTag HK",tagline:"大字 QR 標籤・掃描即朗讀・唔使帳戶唔上傳",modeGeneral:"一般模式",modeAdvanced:"進階模式",fontSize:"字體大小",theme:"深色／高對比",heroTitle:"貼一張，掃一掃，聽得明",heroText:"家人或照顧者為藥樽、文件、衣物、廚房用品整大字標籤；用家掃 QR 就會用廣東話讀出嚟。所有資料只存喺呢部裝置。",scanRead:"掃描標籤朗讀",makeNew:"整新標籤",stopRead:"停止朗讀",testVoice:"試聽廣東話",myTags:"我的標籤",sortNew:"最新優先",sortExpiry:"到期日優先",sortTitle:"名稱",empty:"未有標籤。撳「整新標籤」開始。",fTitle:"標籤名稱（大字印出）*",fSpeak:"朗讀內容（掃描時讀出）*",dictate:"語音輸入",preview:"試聽",fCat:"類別",fLang:"朗讀語言",langYue:"廣東話",langCmn:"普通話",langEn:"English",fExpiry:"到期／覆核日期（可選）",fDots:"觸感定位點（貼凸點貼紙對照）",dots0:"唔用",fNote:"備註（只存本機，唔入 QR）",save:"儲存標籤",cancel:"取消編輯",privacyNote:"私隱：標籤內容只存喺呢部裝置，唔上傳、唔使帳戶。QR 入面係純文字，任何掃描器都讀到，請勿放入身份證號碼、密碼等敏感資料。",qrHint:"列印或截圖貼喺物品上。掃描後會讀出朗讀內容。",printThis:"列印呢張",downloadQr:"下載 QR 圖",close:"關閉",printTitle:"列印標籤紙",printHint:"揀尺寸後列印全部（進階模式可先搜尋篩選）。沿虛線剪出，貼上物品；觸感點位置可貼凸點貼紙，方便摸到定位。",sizeS:"細（每行 3 張）",sizeM:"中（每行 2 張）",sizeL:"大（每行 1 張）",printAll:"列印標籤",dataTitle:"備份／還原（進階）",dataHint:"匯出 JSON 備份到自己裝置；匯入會合併標籤。檔案含標籤內容，請自己保管。",exportBtn:"匯出備份",importBtn:"匯入備份",rate:"朗讀速度",helpTitle:"點樣用／常見問題",medicalNote:"藥物提醒：標籤只作辨認同提醒，唔取代藥袋標籤同醫生／藥劑師指示；服用前請核對名稱同劑量。如有疑問請問藥劑師。",footer:"語音標籤通 VoiceTag HK v1.0.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用",searchPh:"搜尋標籤…",allCats:"全部類別",read:"朗讀",showQr:"睇 QR",edit:"編輯",dup:"複製",del:"刪除",count:n=>`共 ${n} 張標籤`,expired:"已到期",dueSoon:d=>`${d} 日內到期`,expiryLabel:"到期／覆核：",sample:"示例",saved:"已儲存",deleted:"已刪除",confirmDel:t=>`確定刪除「${t}」？`,needTitle:"請填標籤名稱同朗讀內容",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`廣東話語音：${v}`,voiceNone:"未搵到廣東話語音，會用裝置預設中文語音；可喺系統設定加廣東話語音。",scanUnsupported:"呢部裝置瀏覽器唔支援直接掃描（iPhone Safari 常見）。請用相機 App 掃 QR 讀文字，或喺下面「我的標籤」直接撳朗讀。",scanStart:"請將 QR 對準鏡頭…",scanFail:"開唔到鏡頭，請檢查權限，或直接撳標籤朗讀。",scanned:"掃描成功，朗讀中",dictateNo:"呢部裝置唔支援語音輸入，請打字。",importOk:n=>`已匯入 ${n} 張標籤`,importBad:"檔案格式唔啱，匯入失敗",exported:"已匯出備份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 藥物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 廚房",other:"🏷 其他"},help:"<ol><li>照顧者撳「整新標籤」，填名稱同想讀出嘅說話，儲存。</li><li>撳「睇 QR」列印，剪出貼喺藥樽、文件夾、衣物或廚房用品。</li><li>用家撳「掃描標籤朗讀」對準 QR，就會讀出嚟；唔支援掃描嘅裝置可直接撳標籤嘅「朗讀」。</li><li>觸感定位點：按標籤上嘅點數貼凸點貼紙，摸到就知邊度係 QR 附近。</li></ol><p>同 Seeing AI、NaviLens、PenFriend 比較：嗰啲分別係 AI 讀相機畫面、機構標示碼、專用硬件；本程式專注家人自製廣東話大字標籤，免費、唔使帳戶、資料唔上傳。缺口：QR 要對準掃描，唔及 NaviLens 遠距離偵測；相機掃描支援視裝置而定。</p>"},
-hans:{appName:"语音标签通 VoiceTag HK",tagline:"大字 QR 标签・扫描即朗读・不用账户不上载",modeGeneral:"一般模式",modeAdvanced:"进阶模式",fontSize:"字体大小",theme:"深色／高对比",heroTitle:"贴一张，扫一扫，听得明",heroText:"家人或照顾者为药瓶、文件、衣物、厨房用品做大字标签；用户扫 QR 就会用广东话读出来。所有资料只存这部装置。",scanRead:"扫描标签朗读",makeNew:"做新标签",stopRead:"停止朗读",testVoice:"试听广东话",myTags:"我的标签",sortNew:"最新优先",sortExpiry:"到期日优先",sortTitle:"名称",empty:"未有标签。按「做新标签」开始。",fTitle:"标签名称（大字印出）*",fSpeak:"朗读内容（扫描时读出）*",dictate:"语音输入",preview:"试听",fCat:"类别",fLang:"朗读语言",langYue:"广东话",langCmn:"普通话",langEn:"English",fExpiry:"到期／复核日期（可选）",fDots:"触感定位点（贴凸点贴纸对照）",dots0:"不用",fNote:"备注（只存本机，不入 QR）",save:"储存标签",cancel:"取消编辑",privacyNote:"私隐：标签内容只存这部装置，不上载、不用账户。QR 内是纯文字，任何扫描器都读到，请勿放入身份证号码、密码等敏感资料。",qrHint:"打印或截图贴在物品上。扫描后会读出朗读内容。",printThis:"打印这张",downloadQr:"下载 QR 图",close:"关闭",printTitle:"打印标签纸",printHint:"选尺寸后打印全部（进阶模式可先搜寻筛选）。沿虚线剪出，贴上物品；触感点位置可贴凸点贴纸，方便摸到定位。",sizeS:"细（每行 3 张）",sizeM:"中（每行 2 张）",sizeL:"大（每行 1 张）",printAll:"打印标签",dataTitle:"备份／还原（进阶）",dataHint:"汇出 JSON 备份到自己装置；汇入会合并标签。档案含标签内容，请自己保管。",exportBtn:"汇出备份",importBtn:"汇入备份",rate:"朗读速度",helpTitle:"怎样用／常见问题",medicalNote:"药物提醒：标签只作辨认和提醒，不取代药袋标签和医生／药剂师指示；服用前请核对名称和剂量。如有疑问请问药剂师。",footer:"语音标签通 VoiceTag HK v1.0.0・免费・无广告・开源（MIT）・首次开启需要网络，之后可离线使用",searchPh:"搜寻标签…",allCats:"全部类别",read:"朗读",showQr:"看 QR",edit:"编辑",dup:"复制",del:"删除",count:n=>`共 ${n} 张标签`,expired:"已到期",dueSoon:d=>`${d} 日内到期`,expiryLabel:"到期／复核：",sample:"示例",saved:"已储存",deleted:"已删除",confirmDel:t=>`确定删除「${t}」？`,needTitle:"请填标签名称和朗读内容",testText:"你好，呢个系语音标签通。扫描标签，我就会读畀你听。",voiceOk:v=>`广东话语音：${v}`,voiceNone:"未找到广东话语音，会用装置预设中文语音；可在系统设定加广东话语音。",scanUnsupported:"这部装置浏览器不支持直接扫描（iPhone Safari 常见）。请用相机 App 扫 QR 读文字，或在下面「我的标签」直接按朗读。",scanStart:"请将 QR 对准镜头…",scanFail:"开不到镜头，请检查权限，或直接按标签朗读。",scanned:"扫描成功，朗读中",dictateNo:"这部装置不支持语音输入，请打字。",importOk:n=>`已汇入 ${n} 张标签`,importBad:"档案格式不对，汇入失败",exported:"已汇出备份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 药物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 厨房",other:"🏷 其他"},help:"<ol><li>照顾者按「做新标签」，填名称和想读出的话，储存。</li><li>按「看 QR」打印，剪出贴在药瓶、文件夹、衣物或厨房用品。</li><li>用户按「扫描标签朗读」对准 QR，就会读出来；不支持扫描的装置可直接按标签的「朗读」。</li><li>触感定位点：按标签上的点数贴凸点贴纸，摸到就知哪里是 QR 附近。</li></ol><p>与 Seeing AI、NaviLens、PenFriend 比较：那些分别是 AI 读相机画面、机构标示码、专用硬件；本程序专注家人自制广东话大字标签，免费、不用账户、资料不上载。缺口：QR 要对准扫描，不及 NaviLens 远距离侦测；相机扫描支援视装置而定。</p>"},
-en:{appName:"VoiceTag HK",tagline:"Large-print QR labels, scan to hear it read aloud. No account, no upload.",modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",fontSize:"Text size",theme:"Dark / contrast",heroTitle:"Stick it, scan it, hear it",heroText:"Family or carers make large-print labels for medicine bottles, documents, clothes and kitchen items. Scanning the QR reads it aloud in Cantonese. Everything stays on this device.",scanRead:"Scan a label",makeNew:"Make a label",stopRead:"Stop reading",testVoice:"Test Cantonese voice",myTags:"My labels",sortNew:"Newest first",sortExpiry:"Expiry first",sortTitle:"Name",empty:"No labels yet. Tap “Make a label” to start.",fTitle:"Label name (printed large) *",fSpeak:"Words to read aloud when scanned *",dictate:"Voice input",preview:"Preview",fCat:"Category",fLang:"Reading language",langYue:"Cantonese",langCmn:"Mandarin",langEn:"English",fExpiry:"Expiry / review date (optional)",fDots:"Tactile locator dots (match raised-dot stickers)",dots0:"None",fNote:"Note (kept on device, not in QR)",save:"Save label",cancel:"Cancel editing",privacyNote:"Privacy: labels stay on this device only. No upload, no account. The QR holds plain text any scanner can read, so never put ID numbers or passwords in it.",qrHint:"Print or screenshot and stick it on the item. Scanning reads the words aloud.",printThis:"Print this one",downloadQr:"Download QR image",close:"Close",printTitle:"Print label sheets",printHint:"Pick a size and print all (filter first in Advanced mode). Cut along the dashed lines. Add raised-dot stickers at the dot pattern to find the QR by touch.",sizeS:"Small (3 per row)",sizeM:"Medium (2 per row)",sizeL:"Large (1 per row)",printAll:"Print labels",dataTitle:"Backup / restore (advanced)",dataHint:"Export a JSON backup to your own device; importing merges labels. The file contains label contents, keep it safe.",exportBtn:"Export backup",importBtn:"Import backup",rate:"Reading speed",helpTitle:"How to use / FAQ",medicalNote:"Medicine note: labels are for identification and reminders only. They do not replace the pharmacy label or doctor/pharmacist instructions. Check name and dose before taking.",footer:"VoiceTag HK v1.0.0 · Free · No ads · Open source (MIT) · First open needs internet, then works offline",searchPh:"Search labels…",allCats:"All categories",read:"Read aloud",showQr:"Show QR",edit:"Edit",dup:"Duplicate",del:"Delete",count:n=>`${n} label(s)`,expired:"Expired",dueSoon:d=>`Due within ${d} day(s)`,expiryLabel:"Expiry / review: ",sample:"Sample",saved:"Saved",deleted:"Deleted",confirmDel:t=>`Delete “${t}”?`,needTitle:"Please fill in the label name and words to read",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`Cantonese voice: ${v}`,voiceNone:"No Cantonese voice found; the device default Chinese voice will be used. Add a Cantonese voice in system settings.",scanUnsupported:"This browser cannot scan directly (common on iPhone Safari). Use the Camera app to scan the QR, or tap Read aloud on a label below.",scanStart:"Point the camera at the QR code…",scanFail:"Could not open the camera. Check permission, or tap a label to read it.",scanned:"Scanned. Reading aloud",dictateNo:"Voice input is not supported on this device. Please type.",importOk:n=>`Imported ${n} label(s)`,importBad:"That file is not a valid backup",exported:"Backup exported",chars:n=>`${n} / 400 characters`,cats:{medicine:"💊 Medicine",food:"🍚 Food",clothes:"👕 Clothes",document:"📁 Documents",kitchen:"🍳 Kitchen",other:"🏷 Other"},help:"<ol><li>Carer taps “Make a label”, fills in the name and words to read, and saves.</li><li>Tap “Show QR”, print, cut out and stick on the bottle, folder, clothes or kitchen item.</li><li>User taps “Scan a label” and points at the QR to hear it. On devices without scanning, tap Read aloud on the label.</li><li>Tactile dots: add raised-dot stickers matching the printed pattern so the QR can be found by touch.</li></ol><p>Compared with Seeing AI, NaviLens and PenFriend (camera AI, institutional codes, dedicated hardware), this app focuses on family-made Cantonese large-print labels: free, no account, nothing uploaded. Limits: QR needs aiming, unlike NaviLens long-range detection; camera scanning depends on the device.</p>"}
+hant:{appName:"語音標籤通 VoiceTag HK",tagline:"大字 QR 標籤・掃描即朗讀・唔使帳戶唔上傳",modeGeneral:"一般模式",modeAdvanced:"進階模式",fontSize:"字體大小",theme:"深色／高對比",heroTitle:"貼一張，掃一掃，聽得明",heroText:"家人或照顧者為藥樽、文件、衣物、廚房用品整大字標籤；用家掃 QR 就會用廣東話讀出嚟。所有資料只存喺呢部裝置。",scanRead:"掃描標籤朗讀",makeNew:"整新標籤",stopRead:"停止朗讀",testVoice:"試聽廣東話",myTags:"我的標籤",sortNew:"最新優先",sortExpiry:"到期日優先",sortTitle:"名稱",sortPlace:"存放位置",fPlace:"存放位置（可選，例：廚房第二格）",placeLabel:"存放位置：",placePh:"例：廚房第二格／睡房衣櫃",empty:"未有標籤。撳「整新標籤」開始。",fTitle:"標籤名稱（大字印出）*",fSpeak:"朗讀內容（掃描時讀出）*",dictate:"語音輸入",preview:"試聽",fCat:"類別",fLang:"朗讀語言",langYue:"廣東話",langCmn:"普通話",langEn:"English",fExpiry:"到期／覆核日期（可選）",fDots:"觸感定位點（貼凸點貼紙對照）",dots0:"唔用",fNote:"備註（只存本機，唔入 QR）",save:"儲存標籤",cancel:"取消編輯",privacyNote:"私隱：標籤內容只存喺呢部裝置，唔上傳、唔使帳戶。QR 入面係純文字，任何掃描器都讀到，請勿放入身份證號碼、密碼等敏感資料。",qrHint:"列印或截圖貼喺物品上。掃描後會讀出朗讀內容。",printThis:"列印呢張",downloadQr:"下載 QR 圖",close:"關閉",printTitle:"列印標籤紙",printHint:"揀尺寸後列印全部（進階模式可先搜尋篩選）。沿虛線剪出，貼上物品；觸感點位置可貼凸點貼紙，方便摸到定位。",sizeS:"細（每行 3 張）",sizeM:"中（每行 2 張）",sizeL:"大（每行 1 張）",printAll:"列印標籤",dataTitle:"備份／還原（進階）",dataHint:"匯出 JSON 備份到自己裝置；匯入會合併標籤。檔案含標籤內容，請自己保管。",exportBtn:"匯出備份",importBtn:"匯入備份",rate:"朗讀速度",helpTitle:"點樣用／常見問題",medicalNote:"藥物提醒：標籤只作辨認同提醒，唔取代藥袋標籤同醫生／藥劑師指示；服用前請核對名稱同劑量。如有疑問請問藥劑師。",footer:"語音標籤通 VoiceTag HK v1.1.0・免費・冇廣告・開源（MIT）・首次開啟需要網絡，之後可離線使用",searchPh:"搜尋標籤…",allCats:"全部類別",read:"朗讀",showQr:"睇 QR",edit:"編輯",dup:"複製",del:"刪除",count:n=>`共 ${n} 張標籤`,expired:"已到期",dueSoon:d=>`${d} 日內到期`,expiryLabel:"到期／覆核：",sample:"示例",saved:"已儲存",deleted:"已刪除",confirmDel:t=>`確定刪除「${t}」？`,needTitle:"請填標籤名稱同朗讀內容",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`廣東話語音：${v}`,voiceNone:"未搵到廣東話語音，會用裝置預設中文語音；可喺系統設定加廣東話語音。",scanUnsupported:"呢部裝置瀏覽器唔支援直接掃描（iPhone Safari 常見）。請用相機 App 掃 QR 讀文字，或喺下面「我的標籤」直接撳朗讀。",scanStart:"請將 QR 對準鏡頭…",scanFail:"開唔到鏡頭，請檢查權限，或直接撳標籤朗讀。",scanned:"掃描成功，朗讀中",dictateNo:"呢部裝置唔支援語音輸入，請打字。",importOk:n=>`已匯入 ${n} 張標籤`,importBad:"檔案格式唔啱，匯入失敗",exported:"已匯出備份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 藥物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 廚房",other:"🏷 其他"},help:"<ol><li>照顧者撳「整新標籤」，填名稱同想讀出嘅說話，儲存。</li><li>撳「睇 QR」列印，剪出貼喺藥樽、文件夾、衣物或廚房用品。</li><li>用家撳「掃描標籤朗讀」對準 QR，就會讀出嚟；唔支援掃描嘅裝置可直接撳標籤嘅「朗讀」。</li><li>觸感定位點：按標籤上嘅點數貼凸點貼紙，摸到就知邊度係 QR 附近。</li></ol><p>同 Seeing AI、NaviLens、PenFriend 比較：嗰啲分別係 AI 讀相機畫面、機構標示碼、專用硬件；本程式專注家人自製廣東話大字標籤，免費、唔使帳戶、資料唔上傳。缺口：QR 要對準掃描，唔及 NaviLens 遠距離偵測；相機掃描支援視裝置而定。</p>"},
+hans:{appName:"语音标签通 VoiceTag HK",tagline:"大字 QR 标签・扫描即朗读・不用账户不上载",modeGeneral:"一般模式",modeAdvanced:"进阶模式",fontSize:"字体大小",theme:"深色／高对比",heroTitle:"贴一张，扫一扫，听得明",heroText:"家人或照顾者为药瓶、文件、衣物、厨房用品做大字标签；用户扫 QR 就会用广东话读出来。所有资料只存这部装置。",scanRead:"扫描标签朗读",makeNew:"做新标签",stopRead:"停止朗读",testVoice:"试听广东话",myTags:"我的标签",sortNew:"最新优先",sortExpiry:"到期日优先",sortTitle:"名称",sortPlace:"存放位置",fPlace:"存放位置（可选，例：厨房第二格）",placeLabel:"存放位置：",placePh:"例：厨房第二格／睡房衣柜",empty:"未有标签。按「做新标签」开始。",fTitle:"标签名称（大字印出）*",fSpeak:"朗读内容（扫描时读出）*",dictate:"语音输入",preview:"试听",fCat:"类别",fLang:"朗读语言",langYue:"广东话",langCmn:"普通话",langEn:"English",fExpiry:"到期／复核日期（可选）",fDots:"触感定位点（贴凸点贴纸对照）",dots0:"不用",fNote:"备注（只存本机，不入 QR）",save:"储存标签",cancel:"取消编辑",privacyNote:"私隐：标签内容只存这部装置，不上载、不用账户。QR 内是纯文字，任何扫描器都读到，请勿放入身份证号码、密码等敏感资料。",qrHint:"打印或截图贴在物品上。扫描后会读出朗读内容。",printThis:"打印这张",downloadQr:"下载 QR 图",close:"关闭",printTitle:"打印标签纸",printHint:"选尺寸后打印全部（进阶模式可先搜寻筛选）。沿虚线剪出，贴上物品；触感点位置可贴凸点贴纸，方便摸到定位。",sizeS:"细（每行 3 张）",sizeM:"中（每行 2 张）",sizeL:"大（每行 1 张）",printAll:"打印标签",dataTitle:"备份／还原（进阶）",dataHint:"汇出 JSON 备份到自己装置；汇入会合并标签。档案含标签内容，请自己保管。",exportBtn:"汇出备份",importBtn:"汇入备份",rate:"朗读速度",helpTitle:"怎样用／常见问题",medicalNote:"药物提醒：标签只作辨认和提醒，不取代药袋标签和医生／药剂师指示；服用前请核对名称和剂量。如有疑问请问药剂师。",footer:"语音标签通 VoiceTag HK v1.1.0・免费・无广告・开源（MIT）・首次开启需要网络，之后可离线使用",searchPh:"搜寻标签…",allCats:"全部类别",read:"朗读",showQr:"看 QR",edit:"编辑",dup:"复制",del:"删除",count:n=>`共 ${n} 张标签`,expired:"已到期",dueSoon:d=>`${d} 日内到期`,expiryLabel:"到期／复核：",sample:"示例",saved:"已储存",deleted:"已删除",confirmDel:t=>`确定删除「${t}」？`,needTitle:"请填标签名称和朗读内容",testText:"你好，呢个系语音标签通。扫描标签，我就会读畀你听。",voiceOk:v=>`广东话语音：${v}`,voiceNone:"未找到广东话语音，会用装置预设中文语音；可在系统设定加广东话语音。",scanUnsupported:"这部装置浏览器不支持直接扫描（iPhone Safari 常见）。请用相机 App 扫 QR 读文字，或在下面「我的标签」直接按朗读。",scanStart:"请将 QR 对准镜头…",scanFail:"开不到镜头，请检查权限，或直接按标签朗读。",scanned:"扫描成功，朗读中",dictateNo:"这部装置不支持语音输入，请打字。",importOk:n=>`已汇入 ${n} 张标签`,importBad:"档案格式不对，汇入失败",exported:"已汇出备份",chars:n=>`${n}／400 字`,cats:{medicine:"💊 药物",food:"🍚 食物",clothes:"👕 衣物",document:"📁 文件",kitchen:"🍳 厨房",other:"🏷 其他"},help:"<ol><li>照顾者按「做新标签」，填名称和想读出的话，储存。</li><li>按「看 QR」打印，剪出贴在药瓶、文件夹、衣物或厨房用品。</li><li>用户按「扫描标签朗读」对准 QR，就会读出来；不支持扫描的装置可直接按标签的「朗读」。</li><li>触感定位点：按标签上的点数贴凸点贴纸，摸到就知哪里是 QR 附近。</li></ol><p>与 Seeing AI、NaviLens、PenFriend 比较：那些分别是 AI 读相机画面、机构标示码、专用硬件；本程序专注家人自制广东话大字标签，免费、不用账户、资料不上载。缺口：QR 要对准扫描，不及 NaviLens 远距离侦测；相机扫描支援视装置而定。</p>"},
+en:{appName:"VoiceTag HK",tagline:"Large-print QR labels, scan to hear it read aloud. No account, no upload.",modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",fontSize:"Text size",theme:"Dark / contrast",heroTitle:"Stick it, scan it, hear it",heroText:"Family or carers make large-print labels for medicine bottles, documents, clothes and kitchen items. Scanning the QR reads it aloud in Cantonese. Everything stays on this device.",scanRead:"Scan a label",makeNew:"Make a label",stopRead:"Stop reading",testVoice:"Test Cantonese voice",myTags:"My labels",sortNew:"Newest first",sortExpiry:"Expiry first",sortTitle:"Name",sortPlace:"Storage place",fPlace:"Storage place (optional, e.g. kitchen shelf 2)",placeLabel:"Stored at: ",placePh:"e.g. kitchen shelf 2 / bedroom wardrobe",empty:"No labels yet. Tap “Make a label” to start.",fTitle:"Label name (printed large) *",fSpeak:"Words to read aloud when scanned *",dictate:"Voice input",preview:"Preview",fCat:"Category",fLang:"Reading language",langYue:"Cantonese",langCmn:"Mandarin",langEn:"English",fExpiry:"Expiry / review date (optional)",fDots:"Tactile locator dots (match raised-dot stickers)",dots0:"None",fNote:"Note (kept on device, not in QR)",save:"Save label",cancel:"Cancel editing",privacyNote:"Privacy: labels stay on this device only. No upload, no account. The QR holds plain text any scanner can read, so never put ID numbers or passwords in it.",qrHint:"Print or screenshot and stick it on the item. Scanning reads the words aloud.",printThis:"Print this one",downloadQr:"Download QR image",close:"Close",printTitle:"Print label sheets",printHint:"Pick a size and print all (filter first in Advanced mode). Cut along the dashed lines. Add raised-dot stickers at the dot pattern to find the QR by touch.",sizeS:"Small (3 per row)",sizeM:"Medium (2 per row)",sizeL:"Large (1 per row)",printAll:"Print labels",dataTitle:"Backup / restore (advanced)",dataHint:"Export a JSON backup to your own device; importing merges labels. The file contains label contents, keep it safe.",exportBtn:"Export backup",importBtn:"Import backup",rate:"Reading speed",helpTitle:"How to use / FAQ",medicalNote:"Medicine note: labels are for identification and reminders only. They do not replace the pharmacy label or doctor/pharmacist instructions. Check name and dose before taking.",footer:"VoiceTag HK v1.1.0 · Free · No ads · Open source (MIT) · First open needs internet, then works offline",searchPh:"Search labels…",allCats:"All categories",read:"Read aloud",showQr:"Show QR",edit:"Edit",dup:"Duplicate",del:"Delete",count:n=>`${n} label(s)`,expired:"Expired",dueSoon:d=>`Due within ${d} day(s)`,expiryLabel:"Expiry / review: ",sample:"Sample",saved:"Saved",deleted:"Deleted",confirmDel:t=>`Delete “${t}”?`,needTitle:"Please fill in the label name and words to read",testText:"你好，呢個係語音標籤通。掃描標籤，我就會讀畀你聽。",voiceOk:v=>`Cantonese voice: ${v}`,voiceNone:"No Cantonese voice found; the device default Chinese voice will be used. Add a Cantonese voice in system settings.",scanUnsupported:"This browser cannot scan directly (common on iPhone Safari). Use the Camera app to scan the QR, or tap Read aloud on a label below.",scanStart:"Point the camera at the QR code…",scanFail:"Could not open the camera. Check permission, or tap a label to read it.",scanned:"Scanned. Reading aloud",dictateNo:"Voice input is not supported on this device. Please type.",importOk:n=>`Imported ${n} label(s)`,importBad:"That file is not a valid backup",exported:"Backup exported",chars:n=>`${n} / 400 characters`,cats:{medicine:"💊 Medicine",food:"🍚 Food",clothes:"👕 Clothes",document:"📁 Documents",kitchen:"🍳 Kitchen",other:"🏷 Other"},help:"<ol><li>Carer taps “Make a label”, fills in the name and words to read, and saves.</li><li>Tap “Show QR”, print, cut out and stick on the bottle, folder, clothes or kitchen item.</li><li>User taps “Scan a label” and points at the QR to hear it. On devices without scanning, tap Read aloud on the label.</li><li>Tactile dots: add raised-dot stickers matching the printed pattern so the QR can be found by touch.</li></ol><p>Compared with Seeing AI, NaviLens and PenFriend (camera AI, institutional codes, dedicated hardware), this app focuses on family-made Cantonese large-print labels: free, no account, nothing uploaded. Limits: QR needs aiming, unlike NaviLens long-range detection; camera scanning depends on the device.</p>"}
 };
 const CAT_COLORS={medicine:"#b3261e",food:"#e8873a",clothes:"#5b5bd6",document:"#0a4f5e",kitchen:"#0b6e5d",other:"#666"};
 let lang=localStorage.getItem("vt-lang")||"hant";
@@ -243,15 +247,15 @@ let tags=[];
 try{tags=JSON.parse(localStorage.getItem("vt-tags")||"null")}catch(e){tags=null}
 if(!Array.isArray(tags)){
   tags=[
-   {id:"s1",sample:true,title:"血壓藥（示例）",speak:"血壓藥。朝早食一粒，飯後食。呢個係示例標籤，唔係你嘅藥，請照藥袋指示。",cat:"medicine",lang:"yue",expiry:"",dots:2,note:"",created:Date.now()-3000},
-   {id:"s2",sample:true,title:"重要文件（示例）",speak:"重要文件夾。入面有覆診紙同重要信件，唔好掉。",cat:"document",lang:"yue",expiry:"",dots:3,note:"",created:Date.now()-2000},
-   {id:"s3",sample:true,title:"豉油（示例）",speak:"豉油，鹹嘅。唔好同生抽老抽搞亂，呢支係生抽。",cat:"kitchen",lang:"yue",expiry:"",dots:1,note:"",created:Date.now()-1000}
+   {id:"s1",sample:true,title:"血壓藥（示例）",speak:"血壓藥。朝早食一粒，飯後食。呢個係示例標籤，唔係你嘅藥，請照藥袋指示。",cat:"medicine",lang:"yue",expiry:"",dots:2,place:"餐枱藥盒",note:"",created:Date.now()-3000},
+   {id:"s2",sample:true,title:"重要文件（示例）",speak:"重要文件夾。入面有覆診紙同重要信件，唔好掉。",cat:"document",lang:"yue",expiry:"",dots:3,place:"書枱第一格",note:"",created:Date.now()-2000},
+   {id:"s3",sample:true,title:"豉油（示例）",speak:"豉油，鹹嘅。唔好同生抽老抽搞亂，呢支係生抽。",cat:"kitchen",lang:"yue",expiry:"",dots:1,place:"廚房調味架",note:"",created:Date.now()-1000}
   ];saveTags();
 }
 function saveTags(){localStorage.setItem("vt-tags",JSON.stringify(tags))}
 function t(k){const v=I18N[lang][k];return v===undefined?k:v}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function payload(tag){return "VoiceTag HK\n"+tag.title+"\n"+tag.speak+(tag.expiry?"\n"+t("expiryLabel")+tag.expiry:"")}
+function payload(tag){return "VoiceTag HK\n"+tag.title+"\n"+tag.speak+(tag.place?"\n"+t("placeLabel")+tag.place:"")+(tag.expiry?"\n"+t("expiryLabel")+tag.expiry:"")}
 function parsePayload(text){
   const lines=String(text||"").trim().split(/\n+/);
   if(lines[0]==="VoiceTag HK"&&lines.length>=3)return lines.slice(2).join("。");
@@ -270,10 +274,11 @@ function filtered(){
   if(document.body.classList.contains("advanced")){
     const q=document.getElementById("search").value.trim().toLowerCase();
     const c=document.getElementById("filterCat").value;
-    if(q)list=list.filter(x=>(x.title+x.speak+x.note).toLowerCase().includes(q));
+    if(q)list=list.filter(x=>(x.title+x.speak+(x.note||"")+(x.place||"")).toLowerCase().includes(q));
     if(c)list=list.filter(x=>x.cat===c);
     const s=document.getElementById("sortSel").value;
     if(s==="expiry")list.sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"));
+    else if(s==="place")list.sort((a,b)=>(a.place||"\uffff").localeCompare(b.place||"\uffff","zh-Hant")||a.title.localeCompare(b.title,"zh-Hant"));
     else if(s==="title")list.sort((a,b)=>a.title.localeCompare(b.title,"zh-Hant"));
     else list.sort((a,b)=>b.created-a.created);
   }else list.sort((a,b)=>b.created-a.created);
@@ -295,6 +300,8 @@ function render(){
   fil.innerHTML=`<option value="">${t("allCats")}</option>`+Object.keys(CAT_COLORS).map(c=>`<option value="${c}">${t("cats")[c]}</option>`).join("");
   fil.value=curF;
   document.getElementById("search").placeholder=t("searchPh");
+  document.getElementById("fPlace").placeholder=t("placePh");
+  document.getElementById("placeList").innerHTML=[...new Set(tags.map(x=>x.place).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join("");
   document.getElementById("helpBody").innerHTML=t("help");
   document.getElementById("rateRange").value=rate;
   const list=filtered();
@@ -305,7 +312,7 @@ function render(){
      <div class="meta">${t("cats")[tag.cat]||""}${tag.sample?" · "+t("sample"):""}${dotsHtml(tag.dots)}</div>
      <h3>${esc(tag.title)}</h3>
      <p class="speak">${esc(tag.speak)}</p>
-     ${expiryBadge(tag)}${tag.note?`<div class="meta">${esc(tag.note)}</div>`:""}
+     ${tag.place?`<div class="meta">📍 ${t("placeLabel")}${esc(tag.place)}</div>`:""}${expiryBadge(tag)}${tag.note?`<div class="meta">${esc(tag.note)}</div>`:""}
      <div class="row">
        <button type="button" class="primary" data-act="read" data-id="${tag.id}">🔊 ${t("read")}</button>
        <button type="button" data-act="qr" data-id="${tag.id}">${t("showQr")}</button>
@@ -358,7 +365,7 @@ function printTags(list){
   const area=document.getElementById("printArea");
   area.innerHTML=`<div class="sheet ${size}">`+list.map(tag=>{
     let svg="";try{svg=qrSvg(payload(tag),6)}catch(e){svg=esc(payload(tag))}
-    return `<div class="plabel"><div class="pmeta">${t("cats")[tag.cat]||""}</div><h3>${esc(tag.title)}</h3>${svg}<div>${dotsHtml(tag.dots)}</div><div class="pmeta">${tag.expiry?t("expiryLabel")+esc(tag.expiry):""}</div><div class="pmeta">VoiceTag HK</div></div>`;
+    return `<div class="plabel"><div class="pmeta">${t("cats")[tag.cat]||""}</div><h3>${esc(tag.title)}</h3>${svg}<div>${dotsHtml(tag.dots)}</div><div class="pmeta">${tag.place?"📍 "+t("placeLabel")+esc(tag.place):""}</div><div class="pmeta">${tag.expiry?t("expiryLabel")+esc(tag.expiry):""}</div><div class="pmeta">VoiceTag HK</div></div>`;
   }).join("")+"</div>";
   setTimeout(()=>window.print(),80);
 }
@@ -382,7 +389,7 @@ document.getElementById("tagForm").addEventListener("submit",e=>{
   const title=document.getElementById("fTitle").value.trim(),sp=document.getElementById("fSpeak").value.trim();
   if(!title||!sp){announce(t("needTitle"));return}
   const id=document.getElementById("fId").value;
-  const data={title,speak:sp,cat:document.getElementById("fCat").value,lang:document.getElementById("fLang").value,expiry:document.getElementById("fExpiry").value,dots:+document.getElementById("fDots").value,note:document.getElementById("fNote").value.trim()};
+  const data={title,speak:sp,cat:document.getElementById("fCat").value,lang:document.getElementById("fLang").value,expiry:document.getElementById("fExpiry").value,dots:+document.getElementById("fDots").value,note:document.getElementById("fNote").value.trim(),place:document.getElementById("fPlace").value.trim().slice(0,60)};
   let tag;
   if(id){tag=tags.find(x=>x.id===id);Object.assign(tag,data);delete tag.sample}
   else{tag={id:"t"+Date.now(),created:Date.now(),...data};tags.unshift(tag)}
@@ -398,7 +405,7 @@ document.getElementById("cancelEdit").onclick=()=>{
 document.getElementById("tagGrid").addEventListener("click",e=>{
   const btn=e.target.closest("[data-act]");if(!btn)return;
   const tag=tags.find(x=>x.id===btn.dataset.id);if(!tag)return;
-  if(btn.dataset.act==="read")speak(tag.title+"。"+tag.speak,tag.lang);
+  if(btn.dataset.act==="read")speak(tag.title+"。"+tag.speak+(tag.place?"。"+t("placeLabel")+tag.place:""),tag.lang);
   if(btn.dataset.act==="qr")showQr(tag);
   if(btn.dataset.act==="edit"){
     document.getElementById("fId").value=tag.id;
@@ -409,6 +416,7 @@ document.getElementById("tagGrid").addEventListener("click",e=>{
     document.getElementById("fExpiry").value=tag.expiry||"";
     document.getElementById("fDots").value=tag.dots||0;
     document.getElementById("fNote").value=tag.note||"";
+    document.getElementById("fPlace").value=tag.place||"";
     document.getElementById("cancelEdit").hidden=false;
     document.getElementById("formTitle").textContent=t("edit")+"："+tag.title;
     document.getElementById("formCard").scrollIntoView({behavior:"smooth"});updateCharCount();
@@ -439,7 +447,7 @@ document.getElementById("importFile").addEventListener("change",async e=>{
     const arr=Array.isArray(data)?data:data.tags;
     if(!Array.isArray(arr))throw 0;
     let n=0;
-    for(const x of arr){if(x&&x.title&&x.speak){tags.unshift({id:"t"+Date.now()+"-"+n,created:Date.now(),cat:CAT_COLORS[x.cat]?x.cat:"other",lang:["yue","cmn","en"].includes(x.lang)?x.lang:"yue",expiry:/^\d{4}-\d{2}-\d{2}$/.test(x.expiry||"")?x.expiry:"",dots:Math.min(6,Math.max(0,+x.dots||0)),note:x.note||"",title:String(x.title).slice(0,60),speak:String(x.speak).slice(0,400)});n++}}
+    for(const x of arr){if(x&&x.title&&x.speak){tags.unshift({id:"t"+Date.now()+"-"+n,created:Date.now(),cat:CAT_COLORS[x.cat]?x.cat:"other",lang:["yue","cmn","en"].includes(x.lang)?x.lang:"yue",expiry:/^\d{4}-\d{2}-\d{2}$/.test(x.expiry||"")?x.expiry:"",dots:Math.min(6,Math.max(0,+x.dots||0)),note:String(x.note||"").slice(0,120),place:String(x.place||"").slice(0,60),title:String(x.title).slice(0,60),speak:String(x.speak).slice(0,400)});n++}}
     saveTags();render();announce(t("importOk")(n));
   }catch(err){announce(t("importBad"));alert(t("importBad"))}
   e.target.value="";

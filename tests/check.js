@@ -21,7 +21,8 @@ ok(parsePayload("VoiceTag HK\n血壓藥\n朝早食一粒")==="朝早食一粒","
 ok(parsePayload("普通文字")==="普通文字","generic qr parse");
 ok(html.includes('id="fPlace"')&&html.includes("placeLabel")&&html.includes('sortPlace'),"place field wired");
 ok(html.includes('x.place')&&html.includes('tag.place'),"place in search/payload/print");
-ok(JSON.parse(fs.readFileSync("version.json","utf8")).version==="1.2.0","version 1.2.0");
+ok(JSON.parse(fs.readFileSync("version.json","utf8")).version==="1.3.0","version 1.3.0");
 ok(html.includes("photoCam")&&html.includes("capture=\"environment\""),"photo capture wired");
 ok(html.includes("tagPhoto")&&html.includes("bottomNav"),"photo card + bottom nav");
+ok(html.includes("snapBtn")&&html.includes("影標籤"),"snap label button");
 process.exit(fail?1:0);

@@ -1,1 +1,1 @@
-{"version": "1.2.0", "notes": {"hant": "新增影相標籤：影相或揀相印喺標籤上面，唔識字都認到；相片只存裝置、唔上傳、唔入 QR。手機加底部固定分頁。", "hans": "新增相片标签：拍照或选相印在标签上面，不识字都认到；相片只存装置、不上载、不入 QR。手机加底部固定分页。", "en": "Photo labels: take or choose a photo printed on the label, recognisable without reading. Photos stay on device, never uploaded, not in the QR. Mobile bottom tab bar added."}}
+{"version": "1.3.0", "notes": {"hant": "首頁大掣改「影標籤」，一撳即開電話相機影相整標籤；底部導航同步。", "hans": "首页大按钮改「拍标签」，一按即开电话相机拍照做标签；底部导航同步。", "en": "Home big button is now Snap a label: one tap opens the phone camera. Bottom nav updated too."}}

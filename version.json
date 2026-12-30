@@ -1,1 +1,1 @@
-{"version": "1.3.0", "notes": {"hant": "首頁大掣改「影標籤」，一撳即開電話相機影相整標籤；底部導航同步。", "hans": "首页大按钮改「拍标签」，一按即开电话相机拍照做标签；底部导航同步。", "en": "Home big button is now Snap a label: one tap opens the phone camera. Bottom nav updated too."}}
+{"version": "1.4.0", "notes": {"hant": "新增影文字 OCR 入欄：影藥袋／文件文字自動認字填入名稱同朗讀內容，裝置內認字唔上傳，第一次用要下載認字資料，認完要核對。", "hans": "新增拍文字 OCR 入栏：拍药袋／文件文字自动认字填入名称和朗读内容，装置内认字不上载，第一次用要下载认字资料，认完要核对。", "en": "Photo text OCR: photograph text and it fills the name and reading fields. On-device OCR, no upload; first use downloads OCR data. Always check the result."}}
